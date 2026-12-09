@@ -30,8 +30,13 @@ if ($ip -notmatch '^(?:\d{1,3}\.){3}\d{1,3}$') {
 
 Write-Output $ip
 
+# lines that actually write out the current IP (and if wanted other IPs)
 $lines = @($ip, '1.0.0.0', '1.1.1.1', '192.0.2.1', '192.0.2.2')
+
+# the lines are joined, 1 IP per line, and ssh copied to the remote machine
+# the -join "`n" is required to end the lines properly on *nix machines
 $lines -join "`n" | ssh user@your.server.com "cat > /root/myip.txt"
 
-$lines2 = @($ip, '1.0.0.0', '1.1.1.1', '192.0.2.1', '192.0.2.2')
-$lines2 -join "`n" | ssh user@your.server.com "cat > /root/myip.txt"
+# uncomment the following two lines to copy the same lines to a different remote machine
+# $lines2 = @($ip, '1.0.0.0', '1.1.1.1', '192.0.2.1', '192.0.2.2')
+# $lines2 -join "`n" | ssh user@your.secondserver.com "cat > /root/myip.txt"
